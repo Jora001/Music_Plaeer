@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Player</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="player-panel">
+        <div class="brand">
+          <div class="brand-name">Music<br />Playlist</div>
+        </div>
+
+        <div class="album-art" id="albumArt">
+          <div class="album-art-bg" id="artBg">🎵</div>
+          <div class="art-glow"></div>
+        </div>
+
+        <div class="track-meta">
+          <div class="now-label"><span class="now-dot"></span>Now Playing</div>
+          <div class="track-title" id="pTitle">Summer Nights</div>
+          <div class="track-artist" id="pArtist">Bensound</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-times">
+            <span id="tElapsed">0:00</span>
+            <span id="tDuration">—:——</span>
+          </div>
+          <div class="prog-track" id="progTrack">
+            <div class="prog-fill" id="progFill"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="ctrl-btn" onclick="prev()" title="Previous">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+          <button class="play-btn" id="playBtn" onclick="togglePlay()">
+            <svg
+              id="playIco"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+          <button class="ctrl-btn" onclick="next()" title="Next">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M6 18l8.5-6L6 6v12zm2.5-6 5.5 4V8l-5.5 4zM16 6h2v12h-2z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="action-row">
+          <button class="action-btn" id="panelFavBtn" onclick="toggleCurFav()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+            Favorite
+          </button>
+          <button
+            class="action-btn"
+            id="panelReorderBtn"
+            onclick="onReorderBtn()"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+            </svg>
+            Reorder
+          </button>
+        </div>
+      </aside>
+
+      <main class="tracklist-panel">
+        <div class="list-header">
+          <div class="list-title">Tracklist</div>
+          <div class="list-count" id="listCount">5 TRACKS</div>
+        </div>
+        <div class="col-head">
+          <span>#</span><span></span><span>Title</span>
+          <span style="text-align: right">Time</span>
+          <span style="text-align: center">♥</span>
+          <span style="text-align: center">⠿</span>
+        </div>
+        <div class="tracks-scroll">
+          <div id="trackList"></div>
+        </div>
+      </main>
+    </div>
+
+    <audio id="audioEl" preload="none"></audio>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
